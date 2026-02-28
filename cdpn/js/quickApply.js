@@ -122,6 +122,24 @@ const analogClock = (str, sign='.') => {
   updateClock()
 }
 
+const digitalClock = (str, sign='.') => {
+  const hmsp = elesArr(str, sign)
+
+  const updateClock = () => {
+    const now = new Date()
+    const s = now.getSeconds()
+    const m = now.getMinutes()
+    const h = now.getHours()
+    const ampm = h >= 12 ? 'PM' : 'AM'
+    const arr = [h > 12 ? h-12 : h, m, s].map(n => n < 10 ? '0'+n : n)
+    
+    hmsp.forEach((s, i) => s.innerHTML = [...arr, ampm][i])
+  }
+
+  setInterval(updateClock, 1000)
+  updateClock()
+}
+
 const arrStr = (len, fn, concat=',') => {
   if (Array.isArray(len)) return Array.from(len).map(fn).join(concat)
   return Array.from({length: len}, fn).join(concat)
