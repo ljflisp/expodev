@@ -41,7 +41,7 @@ const queryAll = (str, scope=document, separator = " ") => {
   if (!str.includes(separator)) {
     return scope.querySelectorAll(str);
   } else {
-    return str.split(separator).map((s) => document.querySelector(s));
+    return str.split(separator).map((s) => scope.querySelector(s));
   }
 };
 
