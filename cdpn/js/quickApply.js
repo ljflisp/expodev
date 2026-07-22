@@ -61,10 +61,10 @@ const capitalize = s => s.at(0).toUpperCase()+s.slice(1)
 const activeLink = (str, fn = () => {}) => {
   let list = queryAll(str)
   list[0].classList.add("active")
-  list.forEach((item) => item.onclick = () => {
+  list.forEach((item,i) => item.onclick = () => {
     list.forEach((item) => item.classList.remove("active"))
     item.classList.add("active")
-    fn(item)
+    fn(item,i)
   })
 }
 
