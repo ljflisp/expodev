@@ -143,7 +143,7 @@ const digitalClock = (str, sign='.') => {
 const calculator = (json) => {
 	quickApply('AC DEL % / 7 8 9 × 4 5 6 - 1 2 3 + 0 . =', json.quickApply.fn, json.quickApply.parentEle) 
 
-	const [display, decimal, equal, clear, del] = json.queries.sepArr 
+	const [display, decimal, equal, clear, del] = json.queries.sepArrFn()
 	const operator = queryAll(json.queries.operator)
 	const number = queryAll(json.queries.number)
 	let saveValue = ''
