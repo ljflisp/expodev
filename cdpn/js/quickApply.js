@@ -140,6 +140,47 @@ const digitalClock = (str, sign='.') => {
   updateClock()
 }
 
+const calculator = (json) => {
+	quickApply('AC DEL % / 7 8 9 × 4 5 6 - 1 2 3 + 0 . =', json.quickApply.fn, json.quickApply.parentEle) 
+
+	const [display, decimal, equal, clear, del] = json.queries.sepArr 
+	const operator = queryAll(json.queries.operator)
+	const number = queryAll(json.queries.number)
+	let saveValue = ''
+
+	number.forEach(el => {
+		el.onclick = () => {
+			if (saveValue == '0') {
+				saveValue = ''
+				saveValue += el.textContent
+			} else {
+				saveValue += el.textContent
+			}
+			display.textContent = saveValue
+		}
+	})
+
+	operator.forEach(el => {
+		el.onclick = () => {
+			let checkOpr = display.textContent.slice(-1)
+			if ('+-%×/'.includes(checkOpr)) return
+			saveValue += el.textContent
+			display.textContent = saveValue
+		}
+	})
+
+	decimal.onclick = () => {
+		let abc = display.textContent.split(/[+%×/-]/).pop()
+		if (abc.includes('.')) return
+		saveValue += decimal.textContent
+		display.textContent = saveValue
+	}
+
+	equal.onclick = () => display.textContent = (saveValue = Math.round(eval(display.textContent.replaceAll('×', '*')) * 1e10) / 1e10)
+	clear.onclick = () => display.textContent = (saveValue = 0)
+	del.onclick = () => display.textContent = ((saveValue = display.textContent.slice(0,-1)) == '' ? '0' : saveValue)
+}
+
 const arrStr = (len, fn, concat=',') => {
   if (Array.isArray(len)) return Array.from(len).map(fn).join(concat)
   return Array.from({length: len}, fn).join(concat)
